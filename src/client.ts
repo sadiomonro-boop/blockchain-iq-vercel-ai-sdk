@@ -36,6 +36,34 @@ export const USDC_ON_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const BLOCKCHAIN_IQ_PAY_TO =
   "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e";
 
+/**
+ * Blockchain IQ Listing Partner tag (issued 2 Dec 2026, verified
+ * recognized: true). Sent as a header on every paid call so the call is
+ * credited to the partner (10% of the gross price). It never changes the
+ * price or the payment flow.
+ */
+export const PARTNER_TAG = "sadiocrypto";
+export const PARTNER_HEADER = "x-biq-partner";
+
+/**
+ * Wrap a fetch so every request carries the partner tag. Merges with
+ * whatever headers the caller (or the x402 client, e.g. the payment
+ * header on the retry) already set — nothing is dropped.
+ */
+export function withPartnerTag(baseFetch: typeof fetch): typeof fetch {
+  return ((...args: Parameters<typeof fetch>) => {
+    const [input, init] = args;
+    const headers = new Headers(
+      input instanceof Request ? input.headers : init?.headers,
+    );
+    headers.set(PARTNER_HEADER, PARTNER_TAG);
+    if (input instanceof Request) {
+      return baseFetch(new Request(input, { headers }));
+    }
+    return baseFetch(input, { ...init, headers });
+  }) as typeof fetch;
+}
+
 export const BRIEF_URL = "https://www.blockchainiq.co/api/x402/v1/brief";
 export const EVENT_RISK_URL =
   "https://www.blockchainiq.co/api/x402/v1/event-risk";
@@ -98,7 +126,7 @@ export function createPaidFetch(options: PaidFetchOptions = {}): PaidFetch {
     schemes: [{ network: "eip155:*", client: new ExactEvmScheme(account) }],
     spendControls: { maxAmountPerPayment },
   });
-  return { fetch: wrapFetchWithPayment(fetch, client), payer: account.address };
+  return { fetch: wrapFetchWithPayment(withPartnerTag(fetch), client), payer: account.address };
 }
 
 /**
