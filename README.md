@@ -170,7 +170,7 @@ test/
 
 ## Data: Blockchain IQ x402 endpoints
 
-Buy crypto market data per call with USDC on Base — no account, no API key. The [full catalogue](https://www.blockchainiq.co/api/x402/v1?partner=sadiocrypto) covers market briefs, event-risk calendars, stablecoin snapshots and research packs, from $0.01 per call. Setup for agents: [Blockchain IQ agents page](https://www.blockchainiq.co/agents).
+Buy crypto market data per call with USDC on Base — no account, no API key. The [full catalogue](https://www.blockchainiq.co/api/x402/v1?partner=sadiocrypto) covers market briefs, event-risk calendars, stablecoin snapshots and research packs, from $0.01 per call. New: the BIQ Signed Oracle serves a signed cbBTC/WETH price for $0.03 per call, verifiable on-chain on Base, and its public keys and daily signed log are free. Setup for agents: [Blockchain IQ agents page](https://www.blockchainiq.co/agents).
 
 Referral link: [Blockchain IQ pricing — 25% off Founder's Club](https://www.blockchainiq.co/pricing?ref=sadiocrypto)
 
